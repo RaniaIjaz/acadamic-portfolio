@@ -7,7 +7,7 @@ export const profile = {
   focus: "Machine Learning · Deep Learning · Computer Vision · NLP",
   focusNote:
     "Machine learning and deep learning, with applications in computer vision and natural language processing.",
-  photo: "/images/projects/you.jpg",
+  photo: "/images/projects/youu.jpg",
   email: "raniaijaz03@gmail.com",
   phone: "+92 313 6111274",
   phoneHref: "tel:+923136111274",
