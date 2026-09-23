@@ -19,9 +19,7 @@ const themeScript = `
     try {
       var savedTheme = localStorage.getItem('theme');
       var theme =
-        savedTheme === 'light' || savedTheme === 'dark'
-          ? savedTheme
-          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light';
 
       document.documentElement.classList.remove('light', 'dark');
       document.documentElement.classList.add(theme);
