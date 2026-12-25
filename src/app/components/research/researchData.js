@@ -4,7 +4,7 @@
 export const profile = {
   name: "Rania Ijaz",
   credential: "BS Computer Science (Gold Medalist), KFUEIT",
-  focus: "Machine Learning · Deep Learning · Computer Vision · NLP",
+  focus: "Machine Learning · Computer Vision · NLP · Data Engineering",
   focusNote:
     "Machine learning and deep learning, with applications in computer vision and natural language processing.",
   photo: "/images/projects/youu.jpg",
@@ -13,7 +13,6 @@ export const profile = {
   phoneHref: "tel:+923136111274",
   github: "https://github.com/RaniaIjaz",
   linkedin: "https://www.linkedin.com/in/rania-ijaz",
-  cv: "/Rania_Ijaz_CV.pdf",
   location: "Rahim Yar Khan, Pakistan",
 };
 
@@ -24,10 +23,23 @@ export const researchInterests = [
 ];
 
 export const intro = [
-  "I started out in pre-medical and moved to computer science, which means I came to machine learning by way of a field where a wrong answer has a cost attached to it. That framing stuck.",
-  "What I keep running into is that a reported score and a working model are not the same object. In two of my recent projects, a model that looked close to solved on a standard split turned out to have learned which batch or which corpus a sample came from. Both times, finding that took a different evaluation protocol rather than a better model.",
-  "So my work is mostly about the protocol: designing evaluations that can fail, and reporting what happens when they do — including the experiments where my own prediction was wrong.",
-  "That is the direction I want to keep going in: generalization under domain shift — cross-domain few-shot learning, domain adaptation, and learning from limited data — and robustness to adversarial and out-of-distribution inputs.",
+  "I studied pre-medical before I moved to computer science, so I came to machine learning from a field where a wrong answer can harm someone. I still think about my models that way.",
+  "My final year project was AgriDoctor, a web app that detects wheat and cotton diseases from a photo and recommends what to do about them, in English and Urdu. It did well on our dataset, but when I tried it on about 30 photos from real fields, it struggled to classify them correctly.",
+  "I met the same problem in my other projects. My eye disease classifier found 92% of diabetic retinopathy cases on its own test set and only about half of them on images from another source. My phishing and water safety models also lost much of their performance once the data came from a source or batch they had not seen.",
+  "This is the problem I want to work on in my master's. I want to build models that learn from limited data and keep working when the data changes, and to test them in a way that shows where they fail. I have also spent about two years as a software engineer, building and testing the kind of systems these models end up in.",
+];
+
+// --- Manuscript -------------------------------------------------------------
+
+export const manuscripts = [
+  {
+    title:
+      "An AI-Driven Framework for Wheat and Cotton Disease Detection, Diagnosis, and Intelligent Treatment Recommendations",
+    detail:
+      "Co-authored with my supervisor, Dr. Shahzad Hussain. Based on my final year project, AgriDoctor.",
+    status: "Manuscript submitted to Acta Informatica Malaysia (AIM), December 2026",
+    href: "/research/crop-disease-detection",
+  },
 ];
 
 // --- Headline charts -------------------------------------------------------
@@ -71,16 +83,172 @@ export const phishingChart = {
   valueLabel: "Recall",
 };
 
+export const eyeChart = {
+  title: "The same model on its own test set and on images from another source",
+  subtitle:
+    "Diabetic retinopathy (DR) against everything else. The APTOS bars use all 3,660 shape-corrected images, which is the main result in the repository.",
+  categories: [
+    { label: "Recall", values: [0.921, 0.463] },
+    { label: "Specificity", values: [0.989, 0.854] },
+    { label: "Precision", values: [0.968, 0.765] },
+    { label: "F1", values: [0.944, 0.577] },
+    { label: "ROC-AUC", values: [0.994, 0.685] },
+  ],
+  series: [
+    { name: "Original test split", light: "#2a78d6", dark: "#3987e5" },
+    { name: "APTOS 2019 (external)", light: "#eb6834", dark: "#d95926" },
+  ],
+  max: 1,
+  valueLabel: "Metric",
+};
+
 // --- Projects --------------------------------------------------------------
 
 export const projects = [
   {
+    slug: "crop-disease-detection",
+    title: "AI-Powered Wheat & Cotton Disease Detection and Solution",
+    tagline: "AgriDoctor, a bilingual web app that detects crop disease and recommends treatment.",
+    context: "Final Year Project — supervised by Dr. Shahzad Hussain",
+    summary:
+      "I led this project, trained both the wheat and cotton models and built them into a web app. A farmer uploads a leaf photo and gets the likely disease with treatment advice, in English or Urdu. It works well on the dataset, and a small test on real field photos showed me where it still fails.",
+    stack: [
+      "TensorFlow/Keras",
+      "PyTorch",
+      "MobileNetV2",
+      "CLIP",
+      "FastAPI",
+      "MongoDB",
+      "Next.js",
+      "Redux Toolkit",
+    ],
+    code: "https://github.com/RaniaIjaz/cropDiseaseDetection",
+    live: "https://agridocc.vercel.app",
+    chart: null,
+    image: "/images/projects/disease.png",
+    imageAlt: "The AgriDoctor crop disease detection web application",
+    imageFit: "cover",
+    gallery: [
+      { src: "/images/research/crop-wheat.png", alt: "Wheat leaf sample from the training data" },
+      { src: "/images/research/crop-cotton.png", alt: "Cotton leaf sample from the training data" },
+      { src: "/images/research/crop-flow.png", alt: "System flow from image upload through CLIP validation to prediction" },
+    ],
+    headline: [
+      { value: "92.38%", label: "Validation accuracy on cotton (7 classes)" },
+      { value: "79.42%", label: "Validation accuracy on wheat (15 imbalanced classes)" },
+      { value: "0.92", label: "Macro precision, recall and F1 on cotton" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        body: [
+          "Crop disease diagnosis in Pakistan often depends on an extension officer being physically available. The target user here is a grower with a mid-range phone and an intermittent connection, not a researcher with a workstation — which set most of the engineering constraints.",
+        ],
+      },
+      {
+        heading: "Model selection",
+        body: [
+          "Several deep learning architectures were trained and compared before settling on MobileNetV2, fine-tuned with transfer learning and data augmentation. It was chosen for the accuracy–efficiency trade-off rather than for top-line accuracy alone: the model has to run for a user on a phone.",
+          "Cotton reaches 92.38% validation accuracy across 7 classes with macro precision, recall and F1 of 0.92. Wheat reaches 79.42% across 15 classes, evaluated per class through confusion matrices — the gap is largely class imbalance, and the per-class breakdown is where the weakness is visible rather than in the headline number.",
+        ],
+      },
+      {
+        heading: "Rejecting inputs the model has no business classifying",
+        body: [
+          "A classifier trained on leaves will confidently classify a photograph of a face. CLIP-based image validation runs before inference and rejects non-crop images, such as people and vehicles.",
+        ],
+      },
+      {
+        heading: "What happened on real field photos",
+        body: [
+          "After the project report was finished, I tested the models on about 30 photos collected from real fields. The app had worked well on the dataset and on pictures from the internet, but it struggled to classify many of these photos correctly.",
+          "I think a main reason is the training data. One dataset came from fields in Bangladesh and the other from Kaggle, because I could not find a Pakistani dataset I could access. Local fields looked different from both. It was a small, informal test, so I do not report an accuracy for it, but it is the result that decided what I want to study next.",
+        ],
+      },
+      {
+        heading: "The system around the model",
+        body: [
+          "The models are served through a FastAPI backend with MongoDB for persistent prediction reports and image metadata, JWT authentication, and email OTP password recovery. The frontend is a Next.js 15 / React 19 application with Redux Toolkit and next-intl, giving full English and Urdu interfaces — the Urdu path is not a translation afterthought, it is the one most target users will actually use.",
+        ],
+      },
+    ],
+    limitations: [
+      "Wheat performance at 79.42% across 15 imbalanced classes is not deployment-grade for the rarer classes; per-class recall is the honest number to read.",
+      "Validation accuracy is measured on held-out images from the same public datasets, so it does not show how the models perform on field images from a different region and camera. The only field test so far is the informal one on about 30 photos.",
+      "CLIP validation reduces but does not eliminate out-of-distribution inputs.",
+    ],
+  },
+  {
+    slug: "eye-disease-classification",
+    title: "Eye Disease Classification with an Enhanced Custom CNN",
+    tagline: "It found 92% of cases on its own test set, and about half on images from another source.",
+    context: "Machine Learning course project, with a later external test",
+    summary:
+      "A custom CNN that sorts retinal images into cataract, diabetic retinopathy, glaucoma and normal. It improves on a simpler baseline on the same test images. I then tested it, unchanged, on 3,660 images from APTOS 2019, where it missed about half of the diabetic retinopathy cases.",
+    stack: ["Python", "TensorFlow/Keras", "Custom CNN", "Squeeze-and-Excitation", "Grad-CAM", "Bootstrap intervals"],
+    code: "https://github.com/RaniaIjaz/eye-disease-detection",
+    chart: "eye",
+    spark: { from: 0.921, to: 0.463, fromLabel: "own test", toLabel: "APTOS" },
+    headline: [
+      { value: "75.4%", label: "Test accuracy over four classes, against 64.2% for the baseline CNN" },
+      { value: "92.1%", label: "Diabetic retinopathy recall on the original test split" },
+      { value: "46–59%", label: "Recall on APTOS 2019, for all images and for those where the shape correction worked" },
+    ],
+    sections: [
+      {
+        heading: "The model",
+        body: [
+          "The network is a custom CNN with residual blocks, squeeze-and-excitation attention, batch normalization and global average pooling. It has about 931,000 parameters, takes 192 × 192 images and was trained from scratch, not fine-tuned from a pretrained model.",
+          "On the 631 held-out test images it reaches 75.4% accuracy and a macro F1 of 75.5%. A retrained version of my original, simpler CNN reaches 64.2% and 59.8% on exactly the same images. Glaucoma and normal eyes are still the hardest classes, with F1 of 62.5% and 58.8%.",
+        ],
+        figure: {
+          src: "/images/research/eye-confusion.png",
+          alt: "Normalized confusion matrix for cataract, diabetic retinopathy, glaucoma and normal on the held-out test split",
+          caption: "Normalized confusion matrix on the 631-image test split.",
+        },
+      },
+      {
+        heading: "Keeping the split clean",
+        body: [
+          "Two eyes from one patient should not end up on both sides of a split. Where the filename showed a left and right eye from the same patient, I kept them together, which covers 65.8% of the images. The rest had no patient information and were split one by one.",
+          "Four files were removed because identical images carried two different labels.",
+        ],
+      },
+      {
+        heading: "Testing it on images from another source",
+        body: [
+          "I ran the saved model without any changes on APTOS 2019, a public set of retinal images graded for diabetic retinopathy. The copy I used had been squeezed into squares, so I first corrected the shape of each retina.",
+          "Recall for diabetic retinopathy fell from 92.1% to 46.3%, and ROC-AUC fell from 0.994 to 0.685. The correction failed on 513 images, almost all of them with the disease. Without those images recall is 59.2% and ROC-AUC is 0.751, so I report the result as a range.",
+        ],
+        figure: {
+          src: "/images/research/eye-aptos-recall.png",
+          alt: "Recall for diabetic retinopathy on APTOS 2019 by severity grade",
+          caption:
+            "Recall on APTOS 2019 by severity grade. Blue is the stretched images as supplied, orange is after shape correction, and green is only the images where the correction worked.",
+        },
+      },
+      {
+        heading: "What I take from it",
+        body: [
+          "Even the simple baseline scored 97.6% F1 on diabetic retinopathy in the original data, which looked too good. One possible reason is that those images came from a different source, so the model could recognise the source and not the disease. The external drop fits that explanation but does not prove it.",
+          "In a medical setting this gap matters more than the test score, because the missed cases are patients.",
+        ],
+      },
+    ],
+    limitations: [
+      "This is an academic prototype. It is not validated for clinical diagnosis.",
+      "Only 65.8% of the images could be grouped by patient, so some leakage in the rest cannot be ruled out.",
+      "APTOS is a single external source, and the copy used had already been resized and stretched.",
+      "APTOS is graded only for diabetic retinopathy, so the other three classes have no external test.",
+    ],
+  },
+  {
     slug: "phishing-spam-robustness",
     title: "Robustness-Aware Text Classification for Phishing and Spam Detection",
     tagline: "A 0.987 benchmark that misses one in three real phishing emails.",
-    context: "Independent research project",
+    context: "Started in my NLP course, continued independently",
     summary:
-      "Builds spam and phishing classifiers on two corpora, then attacks its own results three ways: duplicate leakage, corpus leakage, and adversarial evasion. All three hold up badly — and that is the finding.",
+      "Builds spam and phishing classifiers on two corpora, then tests whether the scores can be trusted by checking for duplicate messages, corpus leakage and five evasion attacks. The model scores F1 0.987 on the usual split and still misses 34% of modern phishing from a corpus it has not seen.",
     stack: ["Python", "scikit-learn", "NumPy", "TF-IDF", "word2vec", "FastText", "GloVe"],
     code: "https://github.com/RaniaIjaz/robust-phishing-spam-detection",
     chart: "phishing",
@@ -245,72 +413,6 @@ export const projects = [
       "Hyperparameters were tuned under random cross-validation; tuning under grouped cross-validation might recover some held-out performance.",
     ],
   },
-  {
-    slug: "crop-disease-detection",
-    title: "AI-Powered Wheat & Cotton Disease Detection and Solution",
-    tagline: "A deployed bilingual crop-disease classifier, built to be used by growers.",
-    context: "Final Year Project — supervised by Dr. Shahzad Hussain",
-    summary:
-      "A full-stack system for detecting wheat and cotton diseases from leaf images: trained deep-learning models behind a FastAPI service, with a bilingual English/Urdu web application, authentication, prediction history and report management.",
-    stack: [
-      "TensorFlow/Keras",
-      "PyTorch",
-      "MobileNetV2",
-      "CLIP",
-      "FastAPI",
-      "MongoDB",
-      "Next.js",
-      "Redux Toolkit",
-    ],
-    code: "https://github.com/RaniaIjaz/cropDiseaseDetection",
-    chart: null,
-    image: "/images/projects/disease.png",
-    imageAlt: "The AgriDoctor crop disease detection web application",
-    imageFit: "cover",
-    gallery: [
-      { src: "/images/research/crop-wheat.png", alt: "Wheat leaf sample from the training data" },
-      { src: "/images/research/crop-cotton.png", alt: "Cotton leaf sample from the training data" },
-      { src: "/images/research/crop-flow.png", alt: "System flow from image upload through CLIP validation to prediction" },
-    ],
-    headline: [
-      { value: "92.38%", label: "Validation accuracy on cotton (7 classes)" },
-      { value: "79.42%", label: "Validation accuracy on wheat (15 imbalanced classes)" },
-      { value: "0.92", label: "Macro precision, recall and F1 on cotton" },
-    ],
-    sections: [
-      {
-        heading: "The problem",
-        body: [
-          "Crop disease diagnosis in Pakistan often depends on an extension officer being physically available. The target user here is a grower with a mid-range phone and an intermittent connection, not a researcher with a workstation — which set most of the engineering constraints.",
-        ],
-      },
-      {
-        heading: "Model selection",
-        body: [
-          "Several deep learning architectures were trained and compared before settling on MobileNetV2, fine-tuned with transfer learning and data augmentation. It was chosen for the accuracy–efficiency trade-off rather than for top-line accuracy alone: the model has to run for a user on a phone.",
-          "Cotton reaches 92.38% validation accuracy across 7 classes with macro precision, recall and F1 of 0.92. Wheat reaches 79.42% across 15 classes, evaluated per class through confusion matrices — the gap is largely class imbalance, and the per-class breakdown is where the weakness is visible rather than in the headline number.",
-        ],
-      },
-      {
-        heading: "Rejecting inputs the model has no business classifying",
-        body: [
-          "A classifier trained on leaves will confidently classify a photograph of a face. CLIP-based image validation runs before inference and rejects non-crop images, which was the single largest reliability improvement on real-world uploads.",
-          "This is the same instinct as the evaluation work in my other projects: the failure mode that matters is not the one on the test set, it is the one that shows up when real inputs arrive.",
-        ],
-      },
-      {
-        heading: "The system around the model",
-        body: [
-          "The models are served through a FastAPI backend with MongoDB for persistent prediction reports and image metadata, JWT authentication, and email OTP password recovery. The frontend is a Next.js 15 / React 19 application with Redux Toolkit and next-intl, giving full English and Urdu interfaces — the Urdu path is not a translation afterthought, it is the one most target users will actually use.",
-        ],
-      },
-    ],
-    limitations: [
-      "Wheat performance at 79.42% across 15 imbalanced classes is not deployment-grade for the rarer classes; per-class recall is the honest number to read.",
-      "Validation accuracy is measured on held-out images from the same public datasets, so it carries the same generalization caveats my other projects are about — field images from a different region and camera are the real test.",
-      "CLIP validation reduces but does not eliminate out-of-distribution inputs.",
-    ],
-  },
 ];
 
 export const education = [
@@ -361,9 +463,9 @@ export const awards = [
 
 export const industry = [
   {
-    role: "Fullstack Software Engineer",
+    role: "Full Stack Software Engineer (Contract)",
     company: "Swirly Donut Inc. — Remote, Canada",
-    period: "Jun 2026 – Present",
+    period: "Jun 2026 – Sep 2026",
     points: [
       "Built human-in-the-loop review interfaces for AI-generated suggestions — evidence display, approve/edit/dismiss flows, batch review and handling of uncertain output — and contributed to the pipeline that turns team activity into reviewable proposals.",
       "Owned full-stack features from planning to release across a Next.js web app, an Electron desktop shell and TypeScript APIs.",
@@ -503,14 +605,14 @@ export const skills = [
     group: "Software Engineering",
     items: [
       "Next.js", "React", "Node.js", "Express", "Electron.js", "FastAPI",
-      "WebSockets", "Redux Toolkit", "Tailwind CSS",
+      "WebSockets", "Redis", "BullMQ", "Kafka", "Playwright", "Redux Toolkit", "Tailwind CSS",
     ],
   },
   {
     group: "Databases & Tools",
     items: [
       "PostgreSQL", "MySQL", "MongoDB", "Prisma", "Git", "Docker",
-      "CI/CD (GitHub Actions)", "Jupyter", "Google Colab",
+      "CI/CD (GitHub Actions)", "Power BI", "Jupyter", "Google Colab",
     ],
   },
 ];
@@ -522,6 +624,7 @@ export const focusAreas = [
   "Natural Language Processing",
   "CNN architectures",
   "Transfer Learning",
+  "Domain Shift",
   "Model Robustness",
   "Explainable AI (SHAP)",
   "LLM API integration",
@@ -529,9 +632,21 @@ export const focusAreas = [
 
 export const certifications = [
   {
+    title: "DeepLearning.AI Data Engineering Professional Certificate",
+    issuer: "DeepLearning.AI and Amazon Web Services · Dec 2026",
+    detail:
+      "Four courses on data pipelines, ingestion, storage and modelling, with labs on AWS Glue, Spark, Airflow and dbt.",
+    link: "https://coursera.org/verify/professional-cert/MG6BOJQT9076",
+  },
+  {
     title: "Deep Learning Specialization",
-    issuer: "DeepLearning.AI",
+    issuer: "DeepLearning.AI · Sep 2026",
     link: "https://coursera.org/share/48c53891b4e4a0f05e384aa4168e2757",
+  },
+  {
+    title: "Applied Cryptography Specialization",
+    issuer: "University of Colorado System · Oct 2026",
+    link: null,
   },
   {
     title: "AI for Everyone",

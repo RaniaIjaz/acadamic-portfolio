@@ -5,9 +5,9 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import ThemeToggle from "../ThemeToggle";
 import ResultChart from "./ResultChart";
-import { profile, waterChart, phishingChart } from "./researchData";
+import { waterChart, phishingChart, eyeChart } from "./researchData";
 
-const charts = { water: waterChart, phishing: phishingChart };
+const charts = { water: waterChart, phishing: phishingChart, eye: eyeChart };
 
 const fade = {
   initial: { opacity: 0, y: 14 },
@@ -61,14 +61,16 @@ const ProjectDetail = ({ project }) => {
             >
               Repository →
             </a>
-            <a
-              href={profile.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-200"
-            >
-              Curriculum Vitae
-            </a>
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-200"
+              >
+                Live app
+              </a>
+            )}
           </p>
         </motion.header>
 

@@ -29,7 +29,7 @@ const themeScript = `
 `;
 
 export const metadata = {
-  metadataBase: new URL("https://raniaa-academic.vercel.app"),
+  metadataBase: new URL("https://raniaa-portfolio.vercel.app"),
   title: "Rania Ijaz — Academic Portfolio",
   description:
     "Academic portfolio of Rania Ijaz: machine learning and deep learning research in computer vision and NLP, with a focus on generalization under domain shift and robust evaluation.",

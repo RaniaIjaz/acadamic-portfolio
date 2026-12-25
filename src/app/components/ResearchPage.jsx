@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   FaMedal, FaAward, FaGraduationCap, FaLaptop, FaCertificate, FaGlobeAsia,
-  FaEnvelope, FaPhone, FaGithub, FaLinkedin, FaFilePdf,
+  FaEnvelope, FaPhone, FaGithub, FaLinkedin,
 } from "react-icons/fa";
 import ResearchNav from "./research/ResearchNav";
 import TimelineTabs from "./research/TimelineTabs";
@@ -16,6 +16,7 @@ import {
   profile,
   intro,
   projects,
+  manuscripts,
   webProjects,
   education,
   awards,
@@ -99,14 +100,6 @@ const ResearchPage = () => (
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            <a
-              href={profile.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary-500 px-2.5 py-1.5 text-[12.5px] text-white transition-opacity hover:opacity-85"
-            >
-              <FaFilePdf size={11} /> Academic CV
-            </a>
             <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 px-2.5 py-1.5 text-[12.5px] text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-900 dark:border-white/12 dark:text-neutral-300 dark:hover:border-white/30 dark:hover:text-white">
               <FaEnvelope size={11} className="shrink-0 text-neutral-400" /> Email
             </a>
@@ -233,11 +226,41 @@ const ResearchPage = () => (
                     >
                       Code
                     </a>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-200"
+                      >
+                        Live app
+                      </a>
+                    )}
                   </p>
                 </div>
               </article>
             ))}
           </div>
+        </Section>
+
+        <Section id="manuscript" title="Manuscript">
+          {manuscripts.map((paper) => (
+            <div key={paper.title}>
+              <Meta>{paper.status}</Meta>
+              <h3 className="mt-1.5 font-serif text-[20px] leading-snug text-neutral-900 dark:text-neutral-100">
+                {paper.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                {paper.detail}
+              </p>
+              <Link
+                href={paper.href}
+                className="mt-2 inline-block text-[14px] text-primary-600 transition-opacity hover:opacity-70 dark:text-primary-400"
+              >
+                Read about the project →
+              </Link>
+            </div>
+          ))}
         </Section>
 
         <Section id="projects" title="Software Engineering Projects">
@@ -356,6 +379,11 @@ const ResearchPage = () => (
                       <p className="text-[12.5px] text-neutral-400 dark:text-neutral-500">
                         {cert.issuer}
                       </p>
+                      {cert.detail && (
+                        <p className="mt-1 text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                          {cert.detail}
+                        </p>
+                      )}
                     </div>
                   </li>
                 ))}
@@ -397,8 +425,8 @@ const ResearchPage = () => (
             Get in Touch
           </h2>
           <p className="mx-auto mb-10 max-w-2xl text-center text-[16.5px] leading-[1.75] text-neutral-700 dark:text-neutral-300">
-            I am looking for fully funded MS positions in machine learning, and I am glad to hear
-            about research collaborations or scholarship opportunities. If my work overlaps with
+            I am looking for fully funded master&apos;s positions in artificial intelligence, data and
+            related areas of computer science, and I am glad to hear about research collaborations or scholarship opportunities. If my work overlaps with
             yours, please write.
           </p>
 

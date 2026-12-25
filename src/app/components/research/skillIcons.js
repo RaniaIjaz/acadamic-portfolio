@@ -4,6 +4,7 @@ import {
   SiHuggingface, SiNextdotjs, SiReact, SiNodedotjs, SiExpress, SiElectron,
   SiFastapi, SiRedux, SiTailwindcss, SiSocketdotio, SiPostgresql, SiMysql,
   SiMongodb, SiPrisma, SiGit, SiDocker, SiGithubactions, SiJupyter, SiGooglecolab,
+  SiRedis, SiApachekafka,
 } from "react-icons/si";
 
 // name -> { Icon, color } ; `mono` marks brands whose logo is black, so they
@@ -35,6 +36,9 @@ export const skillIcons = {
   WebSockets: { Icon: SiSocketdotio, mono: true },
   "Redux Toolkit": { Icon: SiRedux, color: "#764ABC" },
   "Tailwind CSS": { Icon: SiTailwindcss, color: "#06B6D4" },
+
+  Redis: { Icon: SiRedis, color: "#FF4438" },
+  Kafka: { Icon: SiApachekafka, mono: true },
 
   PostgreSQL: { Icon: SiPostgresql, color: "#4169E1" },
   MySQL: { Icon: SiMysql, color: "#4479A1" },
