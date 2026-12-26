@@ -22,7 +22,7 @@ export const researchInterests = [
 export const intro = [
   "I am a computer science graduate from KFUEIT, where I finished first in my department. I now work as a software engineer, developing and testing systems that often look completely fine and still fail somewhere. Alongside that, I build machine learning models for images and text, and test them on data they have not seen. Both have made me careful about what I trust, whether it is the output of an AI model, the data moving through a pipeline or the security of a login.",
   "I came to computing from FSc Pre-Medical, with almost no computing background. In medicine, a wrong diagnosis can harm someone, and I think about software and AI in the same way. A system that looks right but is wrong can hurt the people who depend on it.",
-  "I want to work on AI and data systems that people can rely on. That means models that keep working on new data, pipelines that keep the data correct from start to finish, and software that is well tested and secure. I want to bring that kind of assurance to areas like healthcare and agriculture, where a mistake affects people directly.",
+  "I want to work on AI and data systems that people can rely on. That means models that keep working on new data, pipelines that keep the data correct from start to finish, and software that is well tested and secure. I want to bring that kind of assurance to areas like software security, healthcare and agriculture, where a mistake affects people directly.",
 ];
 
 // --- Manuscript -------------------------------------------------------------
