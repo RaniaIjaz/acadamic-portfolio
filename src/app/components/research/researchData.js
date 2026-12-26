@@ -25,7 +25,7 @@ export const researchInterests = [
 export const intro = [
   "I am a computer science graduate from KFUEIT, where I finished first in my department. I now work as a software engineer, developing and testing systems. In my daily work I test systems that look completely fine and still fail somewhere. That has made me careful about what I trust, whether it is the output of an AI model, the data moving through a pipeline or the security of a login.",
   "I came to computing from FSc Pre-Medical, with almost no computing background. In medicine, a wrong diagnosis can harm someone, and I think about software and AI in the same way. A system that looks right but is wrong can hurt the people who depend on it.",
-  "I want to work on systems that people can rely on. That means AI that keeps working on new data, data that can be trusted from its source to the final result, and software that holds up when someone tries to break it. I also want to be able to show this with evidence, which in security is called assurance.",
+  "I want to work on systems that people can rely on, with security and assurance built in from the start. That means AI that keeps working on new data, data that can be trusted from its source to the final result, and software that holds up when someone tries to break it.",
 ];
 
 // --- Manuscript -------------------------------------------------------------
