@@ -4,9 +4,6 @@
 export const profile = {
   name: "Rania Ijaz",
   credential: "BS Computer Science (Gold Medalist), KFUEIT",
-  focus: "Machine Learning · Computer Vision · NLP · Security · Data Engineering",
-  focusNote:
-    "Machine learning and deep learning, with applications in computer vision and natural language processing.",
   photo: "/images/projects/youu.jpg",
   email: "raniaijaz03@gmail.com",
   phone: "+92 313 6111274",

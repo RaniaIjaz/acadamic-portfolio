@@ -90,9 +90,6 @@ const ResearchPage = () => (
           <h1 className="mt-6 font-serif text-[2.1rem] leading-[1.15] tracking-[-0.01em] text-neutral-900 dark:text-neutral-100">
             {profile.name}
           </h1>
-          <p className="mt-2.5 text-[14px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-            {profile.focus}
-          </p>
           <p className="mt-2 text-[14px] leading-relaxed text-neutral-500 dark:text-neutral-400">
             {profile.credential}
           </p>
