@@ -444,11 +444,6 @@ const ResearchPage = () => (
           <h2 className="mb-8 text-center font-serif text-3xl text-neutral-900 dark:text-neutral-100">
             Get in Touch
           </h2>
-          <p className="mx-auto mb-10 max-w-2xl text-center text-[16.5px] leading-[1.75] text-neutral-700 dark:text-neutral-300">
-            I am looking for fully funded master&apos;s positions in artificial intelligence, security, data and
-            related areas of computer science, and I am glad to hear about research collaborations or scholarship opportunities. If my work overlaps with
-            yours, please write.
-          </p>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
