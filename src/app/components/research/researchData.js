@@ -4,7 +4,7 @@
 export const profile = {
   name: "Rania Ijaz",
   credential: "BS Computer Science (Gold Medalist), KFUEIT",
-  focus: "Machine Learning · Computer Vision · NLP · Data Engineering",
+  focus: "Machine Learning · Computer Vision · NLP · Security · Data Engineering",
   focusNote:
     "Machine learning and deep learning, with applications in computer vision and natural language processing.",
   photo: "/images/projects/youu.jpg",
@@ -23,10 +23,12 @@ export const researchInterests = [
 ];
 
 export const intro = [
-  "I studied pre-medical before I moved to computer science, so I came to machine learning from a field where a wrong answer can harm someone. I still think about my models that way.",
-  "My final year project was AgriDoctor, a web app that detects wheat and cotton diseases from a photo and recommends what to do about them, in English and Urdu. It did well on our dataset, but when I tried it on about 30 photos from real fields, it struggled to classify them correctly.",
-  "I met the same problem in my other projects. My eye disease classifier found 92% of diabetic retinopathy cases on its own test set and only about half of them on images from another source. My phishing and water safety models also lost much of their performance once the data came from a source or batch they had not seen.",
-  "This is the problem I want to work on in my master's. I want to build models that learn from limited data and keep working when the data changes, and to test them in a way that shows where they fail. I have also spent about two years as a software engineer, building and testing the kind of systems these models end up in.",
+  "I studied pre-medical and planned to become a doctor. I came to computer science with almost no computing background, started working as a developer in my third year, and still graduated first in my department. What stayed with me from medicine is that a wrong answer can hurt someone.",
+  "I saw what that means in AgriDoctor, my final year project, a web app that detects wheat and cotton diseases from a photo and recommends treatment in English and Urdu. The cotton model reached 92.38% validation accuracy. Then I tested the app on about 30 photos from real fields, and it gave the wrong diagnosis for around a third of them. For a farmer, that can mean spraying the wrong treatment and losing part of the harvest.",
+  "Since then I do not trust a score until I know what it was measured on. My eye disease classifier found 92% of diabetic retinopathy cases on its own test set and about half on images from another source. My phishing filter scored an F1 of 0.987 on a public benchmark and missed a third of real phishing from a source it had not seen.",
+  "The phishing project also taught me that some failures are caused on purpose. When I hid invisible characters inside spam messages, a filter that had caught 97% of them caught only 64%. I built a defence that brought it back to 97%. Then I attacked that defence with lookalike letters it did not know, and it made no difference at all.",
+  "At work I build and test the systems around models like these. I have secured logins, access control and payments for client platforms, moved live data from factory printers into a dashboard, and I now check AI-generated reports against their source documents.",
+  "I want to build AI that people can rely on, whether it diagnoses a crop, reads a medical image or stops an attack. It has to keep working when the data changes or when someone tries to fool it, and I want to be able to show that it does.",
 ];
 
 // --- Manuscript -------------------------------------------------------------
@@ -161,8 +163,8 @@ export const projects = [
       {
         heading: "What happened on real field photos",
         body: [
-          "After the project report was finished, I tested the models on about 30 photos collected from real fields. The app had worked well on the dataset and on pictures from the internet, but it struggled to classify many of these photos correctly.",
-          "I think a main reason is the training data. One dataset came from fields in Bangladesh and the other from Kaggle, because I could not find a Pakistani dataset I could access. Local fields looked different from both. It was a small, informal test, so I do not report an accuracy for it, but it is the result that decided what I want to study next.",
+          "After the project report was finished, I tested the models on about 30 photos collected from real fields. The app had worked well on the dataset and on pictures from the internet, but it gave the wrong diagnosis for around a third of these photos.",
+          "I think a main reason is the training data. One dataset came from fields in Bangladesh and the other from Kaggle, because I could not find a Pakistani dataset I could access. Local fields looked different from both. It was a small, informal test, so that share is only a rough figure, but it is the result that decided what I want to study next.",
         ],
       },
       {
@@ -176,6 +178,99 @@ export const projects = [
       "Wheat performance at 79.42% across 15 imbalanced classes is not deployment-grade for the rarer classes; per-class recall is the honest number to read.",
       "Validation accuracy is measured on held-out images from the same public datasets, so it does not show how the models perform on field images from a different region and camera. The only field test so far is the informal one on about 30 photos.",
       "CLIP validation reduces but does not eliminate out-of-distribution inputs.",
+    ],
+  },
+  {
+    slug: "phishing-spam-robustness",
+    title: "Robustness-Aware Text Classification for Phishing and Spam Detection",
+    tagline: "A 0.987 benchmark that misses one in three real phishing emails.",
+    context: "Started in my NLP course, continued independently",
+    summary:
+      "Builds spam and phishing classifiers on two corpora, then tests whether the scores can be trusted by checking for duplicate messages, corpus leakage and five evasion attacks. The model scores F1 0.987 on the usual split and still misses 34% of modern phishing from a corpus it has not seen. I also built two defences and then attacked them.",
+    stack: ["Python", "scikit-learn", "NumPy", "TF-IDF", "word2vec", "FastText", "GloVe"],
+    code: "https://github.com/RaniaIjaz/robust-phishing-spam-detection",
+    chart: "phishing",
+    spark: { from: 0.9873, to: 0.6575, fromLabel: "pooled", toLabel: "unseen" },
+    headline: [
+      { value: "0.919", label: "Corpus-identity probe accuracy (chance 0.167)" },
+      { value: "0.9873", label: "F1 on the naive pooled split" },
+      { value: "34%", label: "of modern phishing missed under leave-one-corpus-out" },
+    ],
+    sections: [
+      {
+        heading: "The question",
+        body: [
+          "Building a spam classifier is easy. Building one whose reported accuracy means anything is not. The phishing collection used across a lot of published work pools six source corpora that differ enormously in era, encoding and house style.",
+          "If a model can tell which corpus a message came from, it can score well on the pooled benchmark by learning corpus fingerprints that correlate with the label — without ever learning what phishing looks like.",
+        ],
+      },
+      {
+        heading: "Four evaluations, in increasing order of honesty",
+        body: [
+          "A corpus-identity probe predicts the source corpus from text alone with 0.919 accuracy against a 0.167 baseline. That single number explains everything that follows.",
+          "The naive pooled random split scores F1 0.9873. Within a single corpus, F1 runs 0.97–0.9965. Both hide the shortcut, because their test sets contain the same corpora as training. Only leave-one-corpus-out exposes it, dropping to F1 0.83–0.93.",
+          "The `nazario` row is the result that matters: real captured phishing mail from 2015–2022, the most operationally realistic data in the archive. A model trained on the other five corpora misses 34% of it, while advertising F1 0.9873 on the pooled benchmark.",
+          "The contrast with `nigerian` (0.991 recall) is instructive. Advance-fee fraud is formulaic and lexically distinctive, so it transfers almost perfectly. Credential-harvesting phishing deliberately imitates legitimate business email — it sits close to the ham it hides among, which is exactly why it is both harder and more important to catch.",
+        ],
+      },
+      {
+        heading: "Word features collapse under evasion; character features do not",
+        body: [
+          "Trained on clean SMS text and tested on adversarially rewritten text, at 50% perturbation, word-level TF-IDF falls from 0.972 to 0.644 spam recall under zero-width character insertion. Character n-grams hold at 0.966.",
+          "Invisible characters split words into fragments the word model has never seen. Character n-grams containing an inserted character stop matching too, but the many short 2–3-character n-grams between insertions still match, so most of the signal survives.",
+          "Character n-grams are not a marginal accuracy tweak here — they are the difference between a filter that works under attack and one that does not.",
+        ],
+        figure: {
+          src: "/images/research/phishing-robustness.png",
+          alt: "Spam recall against perturbation strength for five evasion attacks, comparing word and character TF-IDF features",
+          caption:
+            "Spam recall as perturbation strength increases, across five evasion attacks.",
+        },
+      },
+      {
+        heading: "Building defences, then attacking them",
+        body: [
+          "I built two defences for the SMS filter. Input normalisation strips invisible characters and maps common lookalike letters back to Latin ones. Adversarial training adds a perturbed copy of each training message for every attack.",
+          "Normalisation brought the word model from 0.644 back to 0.972 recall under zero-width characters. When I attacked it with lookalike letters missing from its table, recall was 0.870 with and without it. The rules only stopped the attacks I had thought of.",
+          "Adversarial training had the same problem. The word model recovered to 0.94–0.96 when it had trained on the attack. With the attack held out, zero-width recall was 0.723 and typo recall did not move from 0.763. That gap held across five training seeds.",
+          "Character n-grams lost at most 0.03 recall to any attack without either defence, so choosing the right features did more than adding protection to the wrong ones.",
+        ],
+        figure: {
+          src: "/images/research/phishing-defences.png",
+          alt: "Spam recall under six evasion attacks for word, character and combined models, with no defence, normalisation, adversarial training, and adversarial training with the attack held out",
+          caption:
+            "Spam recall at 50% perturbation. The hatched bars show adversarial training on an attack it had never seen.",
+        },
+      },
+      {
+        heading: "Near-duplicate leakage reorders the model ranking",
+        body: [
+          "18.3% of SMS messages sit in near-duplicate clusters; one template appears 31 times. Splitting randomly puts copies of the same message on both sides of the boundary.",
+          "Under a leakage-aware split, the model that wins the naive evaluation (`svm_union`, F1 0.9783) drops to fourth (0.9218). The ranking itself was an artifact of the split.",
+        ],
+      },
+      {
+        heading: "Where my prediction was wrong",
+        body: [
+          "I expected FastText, which can build a vector for a mangled word from subwords, to survive character attacks the way character TF-IDF did, while word2vec collapsed. It did not. FastText beats word2vec only on zero-width evasion (0.763 vs 0.565); on homoglyphs, leetspeak, typos and spacing, word2vec loses the same or less.",
+          "The likely reason is that a bad vector can be worse than no vector. An attacked word is unknown to word2vec and simply dropped, leaving the untouched tokens — phone numbers, prize amounts — still saying 'spam'. FastText produces a vector for the mangled word, but it is a noisy guess, and averaging it in dilutes the signal.",
+          "A methodological note worth recording: the first run appeared to confirm my prediction. That was a confound — the embedding tokenizer kept single characters while scikit-learn's drops them, and these attacks shatter words into letters. With the tokenizers aligned the effect disappeared. Tokenization is part of the representation, so it has to be held fixed when representations are compared.",
+        ],
+      },
+      {
+        heading: "Implementation note",
+        body: [
+          "gensim has no build for Python 3.14 and the machine had no C compiler, so word2vec (skip-gram with negative sampling) and FastText (the same objective plus character 3–5-gram subwords) are implemented from scratch in NumPy. Nearest-neighbour checks confirm they learned the domain: GloVe's neighbours for `free` are *through, without, allowed*; the SMS-trained models give *ringtone, tone, chat*.",
+        ],
+      },
+    ],
+    limitations: [
+      "The 52% phishing base rate is fiction — real mailflow is a few percent, so precision is flattered throughout.",
+      "Holding out `nazario` or `nigerian` leaves a single-class test set, so only recall is defined there.",
+      "Attacks are non-adaptive. A real attacker would query the model and search for the edit that flips it, and that is not evaluated.",
+      "Defences are evaluated on SMS only, not on the email corpus.",
+      "No temporal evaluation is possible: only 59.7% of messages carry a date, the header is attacker-controlled, and ham exists in two years only, so date is confounded with label.",
+      "No contextual models. Whether a fine-tuned transformer closes the `nazario` gap is the natural next experiment.",
     ],
   },
   {
@@ -240,83 +335,6 @@ export const projects = [
       "Only 65.8% of the images could be grouped by patient, so some leakage in the rest cannot be ruled out.",
       "APTOS is a single external source, and the copy used had already been resized and stretched.",
       "APTOS is graded only for diabetic retinopathy, so the other three classes have no external test.",
-    ],
-  },
-  {
-    slug: "phishing-spam-robustness",
-    title: "Robustness-Aware Text Classification for Phishing and Spam Detection",
-    tagline: "A 0.987 benchmark that misses one in three real phishing emails.",
-    context: "Started in my NLP course, continued independently",
-    summary:
-      "Builds spam and phishing classifiers on two corpora, then tests whether the scores can be trusted by checking for duplicate messages, corpus leakage and five evasion attacks. The model scores F1 0.987 on the usual split and still misses 34% of modern phishing from a corpus it has not seen.",
-    stack: ["Python", "scikit-learn", "NumPy", "TF-IDF", "word2vec", "FastText", "GloVe"],
-    code: "https://github.com/RaniaIjaz/robust-phishing-spam-detection",
-    chart: "phishing",
-    spark: { from: 0.9873, to: 0.6575, fromLabel: "pooled", toLabel: "unseen" },
-    headline: [
-      { value: "0.919", label: "Corpus-identity probe accuracy (chance 0.167)" },
-      { value: "0.9873", label: "F1 on the naive pooled split" },
-      { value: "34%", label: "of modern phishing missed under leave-one-corpus-out" },
-    ],
-    sections: [
-      {
-        heading: "The question",
-        body: [
-          "Building a spam classifier is easy. Building one whose reported accuracy means anything is not. The phishing collection used across a lot of published work pools six source corpora that differ enormously in era, encoding and house style.",
-          "If a model can tell which corpus a message came from, it can score well on the pooled benchmark by learning corpus fingerprints that correlate with the label — without ever learning what phishing looks like.",
-        ],
-      },
-      {
-        heading: "Four evaluations, in increasing order of honesty",
-        body: [
-          "A corpus-identity probe predicts the source corpus from text alone with 0.919 accuracy against a 0.167 baseline. That single number explains everything that follows.",
-          "The naive pooled random split scores F1 0.9873. Within a single corpus, F1 runs 0.97–0.9965. Both hide the shortcut, because their test sets contain the same corpora as training. Only leave-one-corpus-out exposes it, dropping to F1 0.83–0.93.",
-          "The `nazario` row is the result that matters: real captured phishing mail from 2015–2022, the most operationally realistic data in the archive. A model trained on the other five corpora misses 34% of it, while advertising F1 0.9873 on the pooled benchmark.",
-          "The contrast with `nigerian` (0.991 recall) is instructive. Advance-fee fraud is formulaic and lexically distinctive, so it transfers almost perfectly. Credential-harvesting phishing deliberately imitates legitimate business email — it sits close to the ham it hides among, which is exactly why it is both harder and more important to catch.",
-        ],
-      },
-      {
-        heading: "Word features collapse under evasion; character features do not",
-        body: [
-          "Trained on clean SMS text and tested on adversarially rewritten text, at 50% perturbation, word-level TF-IDF falls from 0.972 to 0.644 spam recall under zero-width character insertion. Character n-grams hold at 0.966.",
-          "Invisible characters split words into fragments the word model has never seen. Character n-grams containing an inserted character stop matching too, but the many short 2–3-character n-grams between insertions still match, so most of the signal survives.",
-          "Character n-grams are not a marginal accuracy tweak here — they are the difference between a filter that works under attack and one that does not.",
-        ],
-        figure: {
-          src: "/images/research/phishing-robustness.png",
-          alt: "Spam recall against perturbation strength for five evasion attacks, comparing word and character TF-IDF features",
-          caption:
-            "Spam recall as perturbation strength increases, across five evasion attacks.",
-        },
-      },
-      {
-        heading: "Near-duplicate leakage reorders the model ranking",
-        body: [
-          "18.3% of SMS messages sit in near-duplicate clusters; one template appears 31 times. Splitting randomly puts copies of the same message on both sides of the boundary.",
-          "Under a leakage-aware split, the model that wins the naive evaluation (`svm_union`, F1 0.9783) drops to fourth (0.9218). The ranking itself was an artifact of the split.",
-        ],
-      },
-      {
-        heading: "Where my prediction was wrong",
-        body: [
-          "I expected FastText, which can build a vector for a mangled word from subwords, to survive character attacks the way character TF-IDF did, while word2vec collapsed. It did not. FastText beats word2vec only on zero-width evasion (0.763 vs 0.565); on homoglyphs, leetspeak, typos and spacing, word2vec loses the same or less.",
-          "The likely reason is that a bad vector can be worse than no vector. An attacked word is unknown to word2vec and simply dropped, leaving the untouched tokens — phone numbers, prize amounts — still saying 'spam'. FastText produces a vector for the mangled word, but it is a noisy guess, and averaging it in dilutes the signal.",
-          "A methodological note worth recording: the first run appeared to confirm my prediction. That was a confound — the embedding tokenizer kept single characters while scikit-learn's drops them, and these attacks shatter words into letters. With the tokenizers aligned the effect disappeared. Tokenization is part of the representation, so it has to be held fixed when representations are compared.",
-        ],
-      },
-      {
-        heading: "Implementation note",
-        body: [
-          "gensim has no build for Python 3.14 and the machine had no C compiler, so word2vec (skip-gram with negative sampling) and FastText (the same objective plus character 3–5-gram subwords) are implemented from scratch in NumPy. Nearest-neighbour checks confirm they learned the domain: GloVe's neighbours for `free` are *through, without, allowed*; the SMS-trained models give *ringtone, tone, chat*.",
-        ],
-      },
-    ],
-    limitations: [
-      "The 52% phishing base rate is fiction — real mailflow is a few percent, so precision is flattered throughout.",
-      "Holding out `nazario` or `nigerian` leaves a single-class test set, so only recall is defined there.",
-      "Attacks are non-adaptive and test-time only; adversarial training is the obvious defence and is not evaluated.",
-      "No temporal evaluation is possible: only 59.7% of messages carry a date, the header is attacker-controlled, and ham exists in two years only, so date is confounded with label.",
-      "No contextual models. Whether a fine-tuned transformer closes the `nazario` gap is the natural next experiment.",
     ],
   },
   {
@@ -425,7 +443,7 @@ export const education = [
     points: [
       "Graduated first in the Department of Computer Science, awarded the Gold Medal.",
       "Final Year Project: AI-Powered Wheat & Cotton Disease Detection and Solution, supervised by Dr. Shahzad Hussain.",
-      "Coursework: Machine Learning, Deep Learning and Applications, Introduction to NLP, Artificial Intelligence, Data Science, Linear Algebra, Probability and Statistics, Design & Analysis of Algorithms.",
+      "Coursework: Machine Learning, Deep Learning and Applications, Introduction to NLP, Artificial Intelligence, Data Science, Information Security, Computer Networks, Database Systems, Parallel and Distributed Computing, Design & Analysis of Algorithms, Linear Algebra, Probability and Statistics.",
     ],
   },
   {
@@ -477,10 +495,9 @@ export const industry = [
     company: "Swirly Donut Inc. — Remote, Canada",
     period: "Jun 2026 – Sep 2026",
     points: [
-      "Built human-in-the-loop review interfaces for AI-generated suggestions — evidence display, approve/edit/dismiss flows, batch review and handling of uncertain output — and contributed to the pipeline that turns team activity into reviewable proposals.",
-      "Owned full-stack features from planning to release across a Next.js web app, an Electron desktop shell and TypeScript APIs.",
-      "Designed tenant-aware backend workflows, data models and permission rules with PostgreSQL and Drizzle ORM, standardising security across 10+ API modules.",
-      "Reviewed pull requests and expanded unit, integration, contract and Playwright end-to-end coverage in a 10-person distributed team.",
+      "Built human-in-the-loop review for AI-generated suggestions, so a person approves, edits or dismisses each one before it takes effect.",
+      "Designed tenant isolation and role-based permissions (PostgreSQL, Drizzle ORM) across 10+ API modules, so each organisation could access only its own data and users could choose which data the AI could see.",
+      "Owned full-stack features across a Next.js web app, an Electron desktop app and TypeScript APIs, and expanded unit, integration and Playwright tests in a 10-person distributed team.",
     ],
   },
   {
@@ -488,9 +505,9 @@ export const industry = [
     company: "Unibotech — Lahore, Pakistan",
     period: "Aug 2025 – May 2026",
     points: [
-      "Sole developer across the full lifecycle: requirements, UI design, development, testing, SEO and deployment.",
-      "Built a centralised printer management system for Unilever production lines with real-time SKU control over WebSockets and Node-RED, reducing manual effort by roughly 60%.",
-      "Delivered a reporting service, an admin panel and a multi-currency e-commerce platform, with CI/CD for automated testing and deployment.",
+      "As the company's only developer, handled each project from requirements and design to testing and deployment through CI/CD pipelines.",
+      "Secured client systems with JWT and OAuth authentication, role-based access control, and input validation against injection and XSS.",
+      "Built a real-time printer management system for Unilever's production lines, cutting manual work by around 60%, plus a reporting service, admin panel and multi-currency online store.",
     ],
   },
   {
@@ -498,9 +515,9 @@ export const industry = [
     company: "Byte Scripterz — Remote, Pakistan",
     period: "Jan 2025 – Aug 2025",
     points: [
-      "Integrated OpenAI and other LLM APIs into client platforms through a standardised adapter pattern, and built multi-vendor marketplaces with Stripe and PayPal.",
-      "Replaced REST polling with Supabase Realtime subscriptions to deliver live dashboards, notifications and messaging for 500+ concurrent users.",
-      "Created a reusable React component library and Express middleware suite adopted across four projects.",
+      "Integrated OpenAI and other LLM APIs into client platforms, and built real-time dashboards and messaging for 500+ concurrent users using Supabase Realtime.",
+      "Secured Stripe and PayPal payments with webhook signature checks against forged events, and hosted checkout to keep card data off the platform's servers.",
+      "Created a reusable React component library and Express middleware adopted across 4 projects.",
     ],
   },
   {
@@ -619,6 +636,13 @@ export const skills = [
     ],
   },
   {
+    group: "Security",
+    items: [
+      "JWT", "OAuth", "Role-based access control", "Input validation",
+      "XSS and injection protection", "Webhook signature checks", "Secrets management",
+    ],
+  },
+  {
     group: "Databases & Tools",
     items: [
       "PostgreSQL", "MySQL", "MongoDB", "Prisma", "Git", "Docker",
@@ -636,6 +660,9 @@ export const focusAreas = [
   "Transfer Learning",
   "Domain Shift",
   "Model Robustness",
+  "Adversarial Attacks and Defences",
+  "Secure Software Engineering",
+  "Data Engineering",
   "Explainable AI (SHAP)",
   "LLM API integration",
 ];
@@ -667,6 +694,25 @@ export const certifications = [
     title: "IELTS Academic — Overall Band 7",
     issuer: "Sep 2026",
     link: null,
+  },
+];
+
+export const activities = [
+  {
+    title: "NEXUS '26 Capture the Flag",
+    org: "IEEE KFUEIT Student Branch, Feb 2026",
+    detail: "Took part in the capture-the-flag (CTF) security competition at the student congress.",
+  },
+  {
+    title: "CSPS Society",
+    org: "KFUEIT, member",
+    detail: "Helped organise departmental events, workshops and sports activities.",
+  },
+  {
+    title: "Volunteer tutoring",
+    org: null,
+    detail:
+      "Tutored younger relatives and neighbours' children, and helped classmates with programming and assignments.",
   },
 ];
 

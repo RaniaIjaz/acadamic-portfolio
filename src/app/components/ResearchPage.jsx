@@ -24,6 +24,7 @@ import {
   skills,
   focusAreas,
   certifications,
+  activities,
   languages,
 } from "./research/researchData";
 
@@ -416,6 +417,28 @@ const ResearchPage = () => (
           </div>
         </Section>
 
+        <Section id="activities" title="Activities">
+          <div className="divide-y divide-black/[0.07] dark:divide-white/[0.08]">
+            {activities.map((item, i) => (
+              <div key={item.title} className={i === 0 ? "pb-6" : "py-6"}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="font-serif text-[19px] text-neutral-900 dark:text-neutral-100">
+                    {item.title}
+                  </h3>
+                  {item.org && (
+                    <span className="text-[13px] text-neutral-400 dark:text-neutral-500">
+                      {item.org}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
         <motion.section
           id="contact"
           className="scroll-mt-20 border-t border-black/[0.07] py-14 dark:border-white/[0.08]"
@@ -425,7 +448,7 @@ const ResearchPage = () => (
             Get in Touch
           </h2>
           <p className="mx-auto mb-10 max-w-2xl text-center text-[16.5px] leading-[1.75] text-neutral-700 dark:text-neutral-300">
-            I am looking for fully funded master&apos;s positions in artificial intelligence, data and
+            I am looking for fully funded master&apos;s positions in artificial intelligence, security, data and
             related areas of computer science, and I am glad to hear about research collaborations or scholarship opportunities. If my work overlaps with
             yours, please write.
           </p>
