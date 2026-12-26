@@ -126,10 +126,10 @@ const ResearchPage = () => (
           </div>
         </div>
 
-        {/* Right: how I got here */}
+        {/* Right: about me */}
         <div className="min-w-0">
           <h2 className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
-            How I got here
+            About me
           </h2>
           <div className="mt-6 space-y-4">
             {intro.map((para, i) => (

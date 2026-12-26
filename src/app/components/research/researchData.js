@@ -23,9 +23,9 @@ export const researchInterests = [
 ];
 
 export const intro = [
-  "I came to computer science from FSc Pre-Medical with almost no computing background. My degree introduced me to machine learning, data science and information security. In my third year I started working as a software developer, building and testing real systems alongside my studies, and I still graduated first in my department.",
-  "In medicine, a wrong diagnosis can harm someone, and my projects showed me that a model can make one too. My models scored well on their own test data, then failed on data from a source they had not seen. My phishing filter could also be fooled on purpose.",
-  "I want to build AI that people can rely on, whether it diagnoses a crop, reads a medical image or stops an attack. It has to keep working when the data changes or when someone tries to fool it, and I want to be able to show that with evidence. In security this is called assurance, and I want to bring it to every model and system I build.",
+  "I am a computer science graduate from KFUEIT, where I finished first in my department. I now work as a software engineer, developing and testing systems. In my daily work I test systems that look completely fine and still fail somewhere. That has made me careful about what I trust, whether it is the output of an AI model, the data moving through a pipeline or the security of a login.",
+  "I came to computing from FSc Pre-Medical, with almost no computing background. In medicine, a wrong diagnosis can harm someone, and I think about software and AI in the same way. A system that looks right but is wrong can hurt the people who depend on it.",
+  "I want to work on systems that people can rely on. That means AI that keeps working on new data, data that can be trusted from its source to the final result, and software that holds up when someone tries to break it. I also want to be able to show this with evidence, which in security is called assurance.",
 ];
 
 // --- Manuscript -------------------------------------------------------------
