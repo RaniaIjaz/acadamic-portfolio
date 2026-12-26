@@ -463,6 +463,16 @@ export const awards = [
 
 export const industry = [
   {
+    role: "Software Engineer",
+    company: "Deepixel — Remote, Pakistan",
+    period: "Oct 2026 – Present",
+    points: [
+      "Build features and test releases for client web applications, including a financial platform that generates reports from the documents users upload.",
+      "Check AI-generated reports against the uploaded source documents to confirm that the output is correct.",
+      "Write test cases, automate end-to-end tests with Playwright, and log and verify bugs in Jira before each release.",
+    ],
+  },
+  {
     role: "Full Stack Software Engineer (Contract)",
     company: "Swirly Donut Inc. — Remote, Canada",
     period: "Jun 2026 – Sep 2026",
